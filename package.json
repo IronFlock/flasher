@@ -84,6 +84,7 @@
     "follow-redirects": "^1.16.0",
     "cross-spawn": "^7.1.2",
     "tar": "^8.0.2",
+    "node-gyp": "^13.2.0",
     "etcher-sdk": {
       "glob": "^14.0.6"
     },
