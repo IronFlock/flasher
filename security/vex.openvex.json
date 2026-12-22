@@ -2,8 +2,8 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/IronFlock/flasher/security/vex.openvex.json",
   "author": "IronFlock",
-  "timestamp": "2026-11-06T00:00:00Z",
-  "version": 1,
+  "timestamp": "2026-12-21T00:00:00Z",
+  "version": 2,
   "statements": [
     {
       "vulnerability": { "name": "CVE-2026-31808", "aliases": ["GHSA-5v7r-6r5c-r473"] },
@@ -28,6 +28,14 @@
       "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
       "impact_statement": "minimatch (denial of service through a crafted glob pattern). 9.0.9 is a declared dependency of etcher-sdk (and of its glob) that etcher-sdk's build never loads; 10.2.6 belongs to the build tooling only and is not shipped. Neither ever sees a pattern an attacker supplies: the only patterns are the repository's own build configuration. Drop this when etcher-sdk updates or removes it.",
       "timestamp": "2026-11-06T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-124078", "aliases": ["GHSA-rwwr-mcmf-whxp"] },
+      "products": [{ "@id": "pkg:github/IronFlock/flasher" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in plist's binary property-list parser (parseBinary), which first appeared in plist 5.0.0; the advisory's range (all versions before 5.0.1) also covers older releases without it. plist 3.1.0, the locked version, parses XML property lists only (lib/parse.js). It is build tooling, pulled in by electron-builder (app-builder-lib, @electron/osx-sign, @electron/universal), and is not shipped. Drop this when electron-builder moves to plist 5.0.1 or later (reviewed 2026-12-21).",
+      "timestamp": "2026-12-21T00:00:00Z"
     }
   ]
 }
